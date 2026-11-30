@@ -1,0 +1,28 @@
+node_modules/
+.next/
+dist/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# misc
+*.tsbuildinfo
+.turbo
+.cache
+.eslintcache
+.idea/
+.vscode/
+
+# AI
+.dev/
+docs/
+AGENTS.md
+API.md
+TASKS.md
+UI.md
+PRD.md
+ARCHITECTURE.md
+DATABASE.md
