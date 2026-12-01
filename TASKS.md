@@ -24,7 +24,7 @@
 
 - [x] TASK-010 Design system atomic (Button, Input, Card, Badge, Modal, Table, EmptyState) + Tailwind config
 - [x] TASK-011 Shared components + layout (Sidebar, Topbar, PageContainer, DashboardLayout, AuthLayout, Spinner, PageHeader, Avatar, Alert) + Tailwind config
-- [ ] TASK-012 Auth pages (Agent 2) — TODO
+- [x] TASK-012 Auth pages (LoginPage, RegisterPage) + react-router-dom
 - [ ] TASK-013 Landing page (Agent 2) — TODO
 - [ ] TASK-014 Dashboard siswa (Agent 2) — TODO
 - [ ] TASK-015 Dashboard tutor (Agent 2) — TODO
