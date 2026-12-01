@@ -1,5 +1,5 @@
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
+import jwt, { SignOptions } from "jsonwebtoken";
 import { randomUUID } from "crypto";
 import { env } from "../../config";
 import {
@@ -41,7 +41,7 @@ const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 
 function signToken(
   user: { id: string; email: string; role: string },
-  expiresIn: string,
+  expiresIn: SignOptions['expiresIn'],
 ): string {
   const payload = { sub: user.id, email: user.email, role: user.role };
   return jwt.sign(payload, env.jwtSecret, { expiresIn });

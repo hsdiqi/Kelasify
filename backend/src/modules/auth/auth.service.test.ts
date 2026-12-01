@@ -8,32 +8,24 @@ vi.mock("@/db/pool", () => ({
   getPool: vi.fn().mockReturnValue({ query: queryMock }),
 }));
 
-vi.mock("bcryptjs", async (importOriginal) => {
-  const actual = await importOriginal();
-  return {
-    ...actual,
-    default: {
-      hash: vi.fn().mockResolvedValue("mocked-hash-12"),
-      compare: vi.fn().mockResolvedValue(true),
-      hashSync: vi.fn().mockReturnValue("mocked-hash-12"),
-    },
-  };
-});
+vi.mock("bcryptjs", () => ({
+  default: {
+    hash: vi.fn().mockResolvedValue("mocked-hash-12"),
+    compare: vi.fn().mockResolvedValue(true),
+    hashSync: vi.fn().mockReturnValue("mocked-hash-12"),
+  },
+}));
 
-vi.mock("jsonwebtoken", async (importOriginal) => {
-  const actual = await importOriginal();
-  return {
-    ...actual,
-    default: {
-      sign: vi.fn().mockReturnValue("mocked-access-token"),
-      verify: vi.fn().mockReturnValue({
-        sub: "11111111-1111-1111-1111-111111111111",
-        email: "test@kelasify.com",
-        role: "siswa",
-      }),
-    },
-  };
-});
+vi.mock("jsonwebtoken", () => ({
+  default: {
+    sign: vi.fn().mockReturnValue("mocked-access-token"),
+    verify: vi.fn().mockReturnValue({
+      sub: "11111111-1111-1111-1111-111111111111",
+      email: "test@kelasify.com",
+      role: "siswa",
+    }),
+  },
+}));
 
 import { register, login, logout, me } from "./auth.service";
 

@@ -1,3 +1,10 @@
+import dotenv from "dotenv";
+import path from "path";
+
+dotenv.config({
+  path: path.resolve(process.cwd(), ".env.development")
+})
+
 export const env = {
   databaseUrl: process.env.DATABASE_URL || "",
   nodeEnv: process.env.NODE_ENV || "development",

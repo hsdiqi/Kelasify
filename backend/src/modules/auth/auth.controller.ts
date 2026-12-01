@@ -1,5 +1,4 @@
-import type { Request } from "next/server";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import {
   register as registerService,
   login as loginService,
@@ -11,12 +10,12 @@ import type { RegisterInput, LoginInput } from "@/modules/auth/auth.dto";
 
 function toErrorResponse(err: unknown): NextResponse {
   if (err instanceof AuthError) {
-    return Next.json(
+    return NextResponse.json(
       { success: false, error: { code: err.code, message: err.message } },
       { status: err.statusCode },
     );
   }
-  return Next.json(
+  return NextResponse.json(
     {
       success: false,
       error: { code: "INTERNAL_ERROR", message: "Terjadi kesalahan server" },
@@ -25,25 +24,25 @@ function toErrorResponse(err: unknown): NextResponse {
   );
 }
 
-export async function register(request: Request): Promise<NextResponse> {
+export async function register(request: NextRequest): Promise<NextResponse> {
   try {
     const body: RegisterInput = (await request
       .json()
       .catch(() => ({}))) as RegisterInput;
     const result = await registerService(body);
-    return Next.json(result, { status: 201 });
+    return NextResponse.json(result, { status: 201 });
   } catch (err) {
     return toErrorResponse(err);
   }
 }
 
-export async function login(request: Request): Promise<NextResponse> {
+export async function login(request: NextRequest): Promise<NextResponse> {
   try {
     const body: LoginInput = (await request
       .json()
       .catch(() => ({}))) as LoginInput;
     const result = await loginService(body);
-    return Next.json(result, { status: 200 });
+    return NextResponse.json(result, { status: 200 });
   } catch (err) {
     return toErrorResponse(err);
   }
@@ -52,13 +51,13 @@ export async function login(request: Request): Promise<NextResponse> {
 export async function logout(): Promise<NextResponse> {
   try {
     await logoutService();
-    return Next.json({ message: "Logout berhasil" }, { status: 200 });
+    return NextResponse.json({ message: "Logout berhasil" }, { status: 200 });
   } catch (err) {
     return toErrorResponse(err);
   }
 }
 
-export async function me(request: Request): Promise<NextResponse> {
+export async function me(request: NextRequest): Promise<NextResponse> {
   try {
     const authHeader = request.headers.get("authorization") ?? "";
     const [scheme, token] = authHeader.split(" ");
@@ -70,7 +69,7 @@ export async function me(request: Request): Promise<NextResponse> {
       );
     }
     const user = await meService(token);
-    return Next.json(user);
+    return NextResponse.json(user);
   } catch (err) {
     return toErrorResponse(err);
   }
